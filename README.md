@@ -77,7 +77,7 @@ Ao mesmo tempo, a plataforma utiliza as avaliações para produzir um sinal que 
 
 ![Diagrama de contexto](diagramas/contexto.png)
 
-_Figura 1 — Contexto do subsistema de reputação do vendedor._
+_Figura 1. Contexto do subsistema de reputação do vendedor._
 
 O problema analisado não é simplesmente a ocorrência de erros ou comportamentos acidentais. O foco está na situação em que um participante:
 
@@ -327,10 +327,10 @@ O vendedor também possui duas estratégias:
 
 Os valores representam **utilidade relativa**, e não valores monetários observados no sistema.
 
-| 👤 Comprador × 🏪 Vendedor     | **B1 — Transparente** | **B2 — Influência estratégica** |
+| 👤 Comprador × 🏪 Vendedor     | **B1 (Transparente)** | **B2 (Influência estratégica)** |
 | ------------------------------ | --------------------: | ------------------------------: |
-| **A1 — Avaliação honesta**     |            **(2, 2)** |                      **(0, 3)** |
-| **A2 — Abstenção estratégica** |            **(1, 2)** |                      **(3, 3)** |
+| **A1 (Avaliação honesta)**     |            **(2, 2)** |                      **(0, 3)** |
+| **A2 (Abstenção estratégica)** |            **(1, 2)** |                      **(3, 3)** |
 
 **Primeiro valor:** payoff do comprador.
 
@@ -414,7 +414,7 @@ Esse processo pode continuar enquanto a estrutura de incentivos permanecer favor
 
 <img src="diagramas/ciclo-adaptativo.png" alt="Ciclo adaptativo" width="400">
 
-**Figura 2 — Ciclo adaptativo entre ataque e defesa no subsistema de reputação.**
+**Figura 2. Ciclo adaptativo entre ataque e defesa no subsistema de reputação.**
 
 O ponto central do modelo é que **a defesa não é uma solução permanente**. Quando uma regra altera os incentivos, o participante adversarial pode observar essa mudança e adaptar seu comportamento. Por isso, a análise precisa considerar não apenas se uma defesa funciona em uma rodada, mas também como ela altera as possibilidades das rodadas seguintes.
 
@@ -437,31 +437,31 @@ Os pontos não são independentes. **E2 habilita E1**, pois a alteração do est
 
 <img src="diagramas/superficie-ataque.png" alt="Superfície de ataque" width="400">
 
-**Figura 3 — Superfície de ataque do subsistema de reputação do vendedor.**
+**Figura 3. Superfície de ataque do subsistema de reputação do vendedor.**
 
 ## 20. Cenários de ameaça
 
 Os cenários abaixo representam explorações possíveis a partir dos pontos identificados na superfície de ataque.
 
-### T1 — Manipulação por volume de avaliações
+### T1. Manipulação por volume de avaliações
 
 **Se** o vendedor puder produzir ou obter avaliações adicionais por meio de novas contas e pedidos, **então** poderá aumentar artificialmente a quantidade de avaliações positivas, **podendo** alterar a reputação publicada.
 
 **Pontos relacionados:** E1, E2 e E4.
 
-### T2 — Manipulação direta do sinal
+### T2. Manipulação direta do sinal
 
 **Se** a reputação for calculada pela média aritmética de todas as avaliações, **então** novas avaliações estrategicamente produzidas terão efeito direto sobre o indicador, **podendo** deslocar a reputação para um valor diferente da experiência real dos compradores.
 
 **Ponto relacionado:** E3.
 
-### T3 — Alteração silenciosa da evidência
+### T3. Alteração silenciosa da evidência
 
 **Se** uma avaliação puder ser modificada sem retenção de versões anteriores, **então** o conteúdo originalmente publicado poderá ser substituído, **podendo** dificultar a identificação de alterações estratégicas e reduzir a rastreabilidade da reputação.
 
 **Ponto relacionado:** E5.
 
-### T4 — Saturação da resposta defensiva
+### T4. Saturação da resposta defensiva
 
 **Se** denúncias puderem ser registradas sem um mecanismo efetivo de processamento e priorização, **então** um participante poderá gerar várias denúncias para aumentar o volume da fila, **podendo** consumir a capacidade de análise da plataforma e atrasar casos legítimos.
 
@@ -477,16 +477,16 @@ Os riscos são classificados pela combinação entre **probabilidade** e **impac
 
 | Ameaça                                         | Probabilidade | Impacto  | Risco | Prioridade  |
 | ---------------------------------------------- | :-----------: | :------: | :---: | ----------- |
-| **T1 — Manipulação por volume de avaliações**  |       3       |    3     | **9** | Alta        |
-| **T2 — Manipulação direta do sinal**           |       3       |    3     | **9** | Alta        |
-| **T3 — Alteração silenciosa da evidência**     |       2       |    2     | **4** | Média       |
-| **T4 — Saturação da resposta defensiva**       |       2       |    3     | **6** | Média       |
+| **Manipulação por volume de avaliações (T1)**  |       3       |    3     | **9** | Alta        |
+| **Manipulação direta do sinal (T2)**           |       3       |    3     | **9** | Alta        |
+| **Alteração silenciosa da evidência (T3)**     |       2       |    2     | **4** | Média       |
+| **Saturação da resposta defensiva (T4)**       |       2       |    3     | **6** | Média       |
 
 As classificações são hipóteses do modelo e não resultados de medição empírica. T1 e T2 recebem maior prioridade porque exploram diretamente a formação da reputação e podem alterar o sinal consumido pelos demais usuários.
 
 ## 22. Ameaça prioritária e resposta
 
-A ameaça utilizada como prioridade de análise é **T1 — Manipulação por volume de avaliações**, pois combina baixo custo de exploração com capacidade de alterar diretamente a reputação publicada.
+A ameaça utilizada como prioridade de análise é **Manipulação por volume de avaliações (T1)**, pois combina baixo custo de exploração com capacidade de alterar diretamente a reputação publicada.
 
 A resposta proposta para o Trabalho 2 é reduzir a influência de avaliações adicionais sobre o indicador, em vez de depender apenas de um limite de quantidade.
 
@@ -540,3 +540,26 @@ trabalho. A definição do recorte, das hipóteses, dos atores, das ameaças,
 dos payoffs e das conclusões foi revisada e validada pelos integrantes do grupo.
 
 Também foi utilizada Inteligência Artifical para correções de texto dentro do README.
+
+# Protótipo funcional do Trabalho 2
+
+O protótipo simula a interação entre um vendedor que busca elevar sua nota pública e uma plataforma que busca manter essa nota próxima de uma referência independente. Ele retoma a ameaça de manipulação por volume de avaliações priorizada no Trabalho 1 e representa o efeito de uma campanha de solicitação de avaliações com dados sintéticos.
+
+Com **Node.js 22 ou superior**, execute na raiz do repositório. A biblioteca padrão cobre todas as dependências.
+
+```sh
+node prototipo/painel.mjs
+```
+
+Abra `build/painel-inclusivo.html` no navegador para explorar o gráfico, as decisões por rodada e os cenários interativos. Para a versão de terminal, use os comandos abaixo.
+
+```sh
+node prototipo/cli.mjs
+node prototipo/cli.mjs --peso-referencia 1
+node prototipo/cli.mjs --politica-fixa
+node prototipo/cli.mjs --json > evidencias.json
+```
+
+[Arquitetura, análise dos resultados e roteiro de apresentação](prototipo/README.md)
+
+[Demonstração gravada com narração sintetizada (AVI, 2min14s)](demonstracao-trabalho-2.avi)
